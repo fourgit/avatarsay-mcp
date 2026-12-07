@@ -14,7 +14,7 @@ Roll complete tabletop RPG / D&D NPCs (**SillyTavern Character Card V2** + **Fou
 - **API Keys:** [https://avatarsay.com/dashboard#mcp](https://avatarsay.com/dashboard?ref=github-mcp&utm_medium=readme&utm_campaign=mcp#mcp)
 - **Free Trial & Pay-Once Pricing:**
   - **Public zero-key NPC roller:** `roll_rpg_npc` and `list_voices_and_styles` run at **0 credits with no API key required**.
-  - **30 free signup credits + 1 free talking MP4 via MCP:** Eligible new accounts receive **30 free credits** (up to 7 portrait pairs = 14 avatars, or **15 instant `.mp3` NPC voice barks** at 2 credits each) **plus 1 free `<=5s` (+1s grace / `<=75`-char) Fast Preview talking MP4 clip** (`0` credits via MCP or web; includes an `AvatarSay.com` corner watermark).
+  - **30 free signup credits + 1 free talking MP4 via MCP:** Eligible new accounts receive **30 free credits** (up to 7 portrait pairs = 14 avatars, or **15 instant `.mp3` NPC voice barks** at 2 credits each) **plus 1 free `<=4s` (`<=50`-char, `0s` grace) Fast Preview talking MP4 clip** (`0` credits via MCP or web; includes an `AvatarSay.com` corner watermark).
   - **No subscription:** One-time credit packs start at **$9.90** for 500 credits (watermark-free Fast Preview & Studio HD) and **never expire** ([pricing details](https://avatarsay.com/pricing?ref=github-mcp&utm_medium=readme&utm_campaign=mcp)).
 
 ---
@@ -90,19 +90,19 @@ Using Foundry VTT or SillyTavern directly at your table? Install the official op
 | Tool | Auth | Credit Cost | Description |
 | --- | --- | --- | --- |
 | `list_voices_and_styles` | Public (none) | 0 | Lists all 8 art styles, 8 multilingual TTS voices (`40+` languages, with `.mp3` sample URLs), aspect ratios (`1:1`, `9:16`, `16:9`), VTT/SillyTavern plugins, free-clip rules, voice-bark pricing, and one-time credit packs. |
-| `roll_rpg_npc` | Public (none) | 0 | Deterministic tabletop RPG / D&D NPC generator with optional `seed`, `style`, `gender`, `ancestry`, `role`, and `exportFormat` filters. Returns full NPC sheet, `<=75`-char greeting (fits free 5s video!), **SillyTavern Card V2** JSON, **Foundry VTT Actor** JSON, and copy-pasteable `nextToolCalls`. |
+| `roll_rpg_npc` | Public (none) | 0 | Deterministic tabletop RPG / D&D NPC generator with optional `seed`, `style`, `gender`, `ancestry`, `role`, and `exportFormat` filters. Returns full NPC sheet, `<=50`-char greeting (fits free 4s video!), **SillyTavern Card V2** JSON, **Foundry VTT Actor** JSON, and copy-pasteable `nextToolCalls`. |
 | `get_credits` | `Bearer avs_…` | 0 | Checks current credit balance, quality tier (`standard` vs `hd`), `firstFreeVideoAvailable` & `firstFreeVideoStatus`, and remaining capacity across avatars, MP3 voice barks, and video seconds. |
 | `list_avatars` | `Bearer avs_…` | 0 | Lists recent generated and imported character portraits (`ast_…`) with 24-hour signed URLs. |
 | `list_videos` | `Bearer avs_…` | 0 | Lists recent lip-synced talking MP4 videos (`9:16`, `1:1`, or `16:9` in Fast Preview or Studio HD) with 24-hour signed download URLs. |
 | `generate_avatars` | `Bearer avs_…` | 4 (Std) / 6 (HD) | Enqueues 2 character portraits (`1024×1024`, `576×1024`, or `1024×576`) from a text prompt and returns `jobId` immediately (~5–10s render). |
 | `import_character_portrait` | `Bearer avs_…` | 0 | Imports an existing non-photorealistic fictional character illustration (`PNG` / `JPEG` / `WebP`, `256–4096 px`, `<=5 MB`, `confirmFictional: true`) via `imageUrl` or `imageBase64` so you can animate VTT tokens or stylized art with `create_talking_video`. Real human photos and camera EXIF are blocked. |
 | `create_npc_voice_line` | `Bearer avs_…` | 2 / 100 chars (min 2) | Synchronous (`<3s`) multilingual (`40+` languages) NPC `.mp3` audio bark (`1–500` chars, optional `language`, `speed` `0.85–1.35`, and `emotion`). Returns a 24-hour signed download URL immediately (auto-refunds on error). |
-| `create_talking_video` | `Bearer avs_…` | **0 (1st `<=5s` clip)**, then 12 / sec (min 60) | Enqueues a lip-synced MP4 (`5–30s`, `40+` languages) in `fast` (`480×864` / `640×640` / `864×480`, ~15–30s) or `hd` (`720×1280` / `960×960` / `1280×720`, 30fps, ~2–4m short clips) and returns `jobId` immediately. First `<=5s` (`<=75`-char) Fast Preview clip is **0 credits** (corner watermark); paid credit packs export watermark-free. |
+| `create_talking_video` | `Bearer avs_…` | **0 (1st `<=4s` clip)**, then 12 / sec (min 60) | Enqueues a lip-synced MP4 (`5–30s`, `40+` languages) in `fast` (`480×864` / `640×640` / `864×480`, ~15–30s) or `hd` (`720×1280` / `960×960` / `1280×720`, 30fps, ~2–4m short clips) and returns `jobId` immediately. First `<=4s` (`<=50`-char) Fast Preview clip is **0 credits** (corner watermark); paid credit packs export watermark-free. |
 | `get_job` | `Bearer avs_…` | 0 | Polls `queued` / `running` / `succeeded` / `failed` status for image or video jobs and returns 24-hour signed download URLs (auto-refunds failed renders). |
 
 ### Built-In MCP Prompts (3 Workflow Templates)
 
-- **`create-rpg-npc`** — Roll an NPC with SillyTavern V2 + Foundry VTT exports, generate 2 portraits, and render an instant MP3 voice bark or free 5s talking MP4.
+- **`create-rpg-npc`** — Roll an NPC with SillyTavern V2 + Foundry VTT exports, generate 2 portraits, and render an instant MP3 voice bark or free 4s talking MP4.
 - **`prep-tavern-encounter`** — Prep a 3-NPC tavern/dungeon encounter with interconnected hooks, VTT JSON imports, and tabletop MP3 greetings.
 - **`create-talking-intro`** — Design a fictional mascot or channel character and animate a short spoken intro clip.
 
